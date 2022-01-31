@@ -5,7 +5,7 @@ sudo bash
 apt-get update
 apt-get upgrade -y
 
-apt-get install -y git-core redis gunicorn nginx
+apt-get install -y git-core python3-venv redis gunicorn nginx
 
 # Users and source code
 
@@ -24,6 +24,11 @@ if [ ! -e ${CDOT_REST_INSTALL_DIR}/.git ]; then
 fi
 
 # Install Python libraries
+mkdir venv
+python3 -m venv venv/cdot
+source /opt/cdot_rest/venv/cdot/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
 
 
 ```
