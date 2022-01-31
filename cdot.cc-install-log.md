@@ -1,3 +1,5 @@
+## Install REST server
+
 ```
 sudo bash
 apt-get update
@@ -23,5 +25,21 @@ fi
 
 # Install Python libraries
 
+
+```
+
+
+## Get data
+
+```
+sudo bash
+apt install postgresql-client-common  # Need psql
+
+su cdot
+
+source /opt/cdot_rest/venv/cdot/bin/activate
+# TODO: make all the dirs
+
+python3 -m pip install pyreference cdot
 
 ```
