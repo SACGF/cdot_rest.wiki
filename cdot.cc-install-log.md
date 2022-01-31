@@ -12,15 +12,16 @@ apt-get install -y git-core python3-venv redis gunicorn nginx
 SYSTEM_CDOT_USER=cdot
 CDOT_REST_INSTALL_DIR=/opt/cdot_rest
 
-id -u ${SYSTEM_CDOT_USER} &>/dev/null || useradd ${SYSTEM_CDOT_USER} --create-home
+id -u ${SYSTEM_CDOT_USER} &>/dev/null || useradd ${SYSTEM_CDOT_USER} --create-home --shell "/bin/bash"
 mkdir -p ${CDOT_REST_INSTALL_DIR}
 chown ${SYSTEM_CDOT_USER} ${CDOT_REST_INSTALL_DIR}
 chgrp ${SYSTEM_CDOT_USER} ${CDOT_REST_INSTALL_DIR}
 
+su ${SYSTEM_CDOT_USER}
+CDOT_REST_INSTALL_DIR=/opt/cdot_rest  # Again for user
 cd ${CDOT_REST_INSTALL_DIR}
 if [ ! -e ${CDOT_REST_INSTALL_DIR}/.git ]; then
-    # Keep files owned by cdot user
-    su ${SYSTEM_VARIANTGRID_USER} -c 'git clone https://github.com/sacgf/cdot_rest.git .'
+    git clone https://github.com/sacgf/cdot_rest.git .
 fi
 
 # Install Python libraries
