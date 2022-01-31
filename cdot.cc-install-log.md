@@ -31,7 +31,19 @@ source /opt/cdot_rest/venv/cdot/bin/activate
 python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
 
+```
 
+### Services
+
+```
+# As root
+mkdir /var/log/cdot_rest
+chown cdot /var/log/cdot_rest
+mkdir /run/gunicorn
+chown cdot /run/gunicorn/
+
+cp config/gunicorn.service /lib/systemd/system
+systemctl enable gunicorn
 ```
 
 ### Inserting data
