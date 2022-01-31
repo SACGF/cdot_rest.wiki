@@ -38,7 +38,7 @@ python3 -m pip install -r requirements.txt
 
 ```
 sudo bash
-apt install postgresql-client-common  # Need psql
+apt -y install postgresql-client-12 # Need psql
 
 su cdot
 
