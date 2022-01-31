@@ -33,18 +33,10 @@ python3 -m pip install -r requirements.txt
 
 ```
 
+### Inserting data
 
-## Get data
+Either download the data, or see cdot instructions on how to create data from scratch
 
 ```
-sudo bash
-apt -y install postgresql-client-12 # Need psql
-
-su cdot
-
-source /opt/cdot_rest/venv/cdot/bin/activate
-# TODO: make all the dirs
-
-python3 -m pip install pyreference cdot
-
+python3 manage.py import_transcript_json /data/refseq/cdot-2022-01-31.refseq.grch37_grch38.json.gz --annotation-consortium=RefSeq
 ```
