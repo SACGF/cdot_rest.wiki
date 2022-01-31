@@ -1,1 +1,1 @@
-* [cdot.cc install log]
+* [[cdot.cc install log]]
