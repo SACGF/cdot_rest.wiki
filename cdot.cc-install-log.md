@@ -36,8 +36,9 @@ python3 -m pip install -r requirements.txt
 
 ### Inserting data
 
-Either download the data, or see cdot instructions on how to create data from scratch
+Either download the data, or see [cdot instructions on how to create data from scratch](https://github.com/SACGF/cdot/wiki/Create-data-from-scratch)
 
 ```
-python3 manage.py import_transcript_json /data/refseq/cdot-2022-01-31.refseq.grch37_grch38.json.gz --annotation-consortium=RefSeq
+python3 manage.py import_transcript_json cdot-2022-01-31.refseq.grch37_grch38.json.gz --annotation-consortium=RefSeq
+python3 manage.py import_transcript_json cdot-2022-01-31.ensembl.grch37_grch38.json.gz --annotation-consortium=Ensembl
 ```
