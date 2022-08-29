@@ -51,7 +51,17 @@ systemctl enable gunicorn
 
 Either download the data, or see [cdot instructions on how to create data from scratch](https://github.com/SACGF/cdot/wiki/Create-data-from-scratch)
 
+
 ```
-python3 manage.py import_transcript_json cdot-2022-01-31.refseq.grch37_grch38.json.gz --annotation-consortium=RefSeq
-python3 manage.py import_transcript_json cdot-2022-01-31.ensembl.grch37_grch38.json.gz --annotation-consortium=Ensembl
+# Virtual environment
+sudo su cdot
+cd /opt/cdot_rest
+source venv/cdot/bin/activate
+```
+
+Insert data 
+
+```
+python3 manage.py import_transcript_json cdot-0.2.8.refseq.grch37_grch38.json.gz --annotation-consortium=RefSeq
+python3 manage.py import_transcript_json cdot-0.2.8.ensembl.grch37_grch38.json.gz --annotation-consortium=Ensembl
 ```
